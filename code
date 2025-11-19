@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Progress Dashboard</title>
+<style>
+ body {
+   font-family: Arial, sans-serif;
+   margin: 0; padding: 0;
+   background: #f0f3f7;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   height: 100vh;
+   transition: background 0.5s;
+ }
+ .auth-container {
+   background: #fff;
+   width: 360px;
+   padding: 30px;
+   border-radius: 12px;
+   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+ }
+ .dashboard-body {
+   font-family: Arial;
+   margin: 0; padding: 0;
+   background: linear-gradient(135deg, #ff512f, #dd2476, #24c6dc);
+   background-size: 300% 300%;
+   animation: moveBG 8s infinite alternate;
+   height: 100vh;
+   overflow-y: auto;
+ }
+ header {
+   background: #222; color: white;
+   padding: 15px; text-align: center;
+   font-size: 26px;
+ }
+ .container {
+   padding: 20px;
+   display: grid;
+   grid-template-columns: 1fr 2fr;
+   gap: 20px;
+ }
+ .card {
+   background: white;
+   padding: 15px;
+   border-radius: 10px;
+   box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+ }
+ input, select, button {
+   width: 100%;
+   padding: 10px;
+   margin: 5px 0;
+   border-radius: 6px;
+   border: 1px solid #bbb;
+ }
+ button {
+   background: #007bff; color: white;
+   cursor: pointer;
+ }
+ .activity-item {
+   background: #eef; padding: 10px;
+   border-radius: 6px; margin: 5px 0;
+   display: flex; justify-content: space-between;
+ }
+ .bar {
+   background: #ccc;
+   height: 20px; border-radius: 10px;
+   overflow: hidden;
+ }
+ .bar-fill {
+   height: 20px; width: 0%;
+   background: #28a745;
+   transition: 1s;
+ }
+ @keyframes moveBG {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+ }
+ h2 {
+   text-align: center;
+   margin-bottom: 20px;
+   color: #2b2b2b;
+ }
+ label {
+   display: block;
+   margin-bottom: 6px;
+   font-weight: bold;
+   color: #555;
+ }
+ .auth-button {
+   width: 100%;
+   padding: 12px;
+   background: #3498db;
+   color: #fff;
+   font-size: 16px;
+   border: none;
+   border-radius: 8px;
+   cursor: pointer;
+   transition: 0.3s;
+ }
+ .auth-button:hover {
+   background: #2980b9;
+ }
+ .register-button {
+   background: #2ecc71;
+ }
+ .register-button:hover {
+   background: #27ae60;
+ }
+ .link {
+   text-align: center;
+   margin-top: 12px;
+   font-size: 14px;
+ }
+ .link a {
+   color: #2980b9;
+   text-decoration: none;
+   cursor: pointer;
+ }
+ .section {
+   display: none;
+ }
+ .section.active {
+   display: block;
+ }
+</style>
+</head>
+<body>
+<!-- Login Section -->
+<div id="loginSection" class="section active">
+  <div class="auth-container">
+    <h2>Fitness Progress Login</h2>
+    <form id="loginForm">
+      <label for="loginEmail">Email Address</label>
+      <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+      <button type="button" id="loginBtn" class="auth-button">Login</button>
+    </form>
+
+    <div class="link">
+      Don’t have an account? <a onclick="showRegister()">Register</a>
+    </div>
+  </div>
+</div>
+
+<!-- Register Section -->
+<div id="registerSection" class="section">
+  <div class="auth-container">
+    <h2>Fitness Progress Registration</h2>
+    <form id="registerForm">
+      <label for="regName">Full Name</label>
+      <input type="text" id="regName" placeholder="Enter your full name" required>
+
+      <label for="regEmail">Email Address</label>
+      <input type="email" id="regEmail" placeholder="Enter your email" required>
+
+      <label for="regPassword">Password</label>
+      <input type="password" id="regPassword" placeholder="Create a password" required>
+
+      <label for="regAge">Age</label>
+      <input type="number" id="regAge" placeholder="Enter your age" required>
+
+      <label for="regGender">Gender</label>
+      <select id="regGender" required>
+        <option value="">Select gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label for="regGoal">Fitness Goal</label>
+      <select id="regGoal" required>
+        <option value="">Select your goal</option>
+        <option>Weight Loss</option>
+        <option>Muscle Gain</option>
+        <option>Maintain Fitness</option>
+        <option>Increase Strength</option>
+      </select>
+
+      <button type="button" id="registerBtn" class="auth-button register-button">Create Account</button>
+    </form>
+
+    <div class="link">
+      Already have an account? <a onclick="showLogin()">Login</a>
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard Section -->
+<div id="dashboardSection" class="section">
+<header>
+  <div style="display: flex; align-items: center; justify-content: center;">
+    <img src="c:\Users\Admin\Downloads\download.jpg" alt="Fitness Logo" style="margin-right: 10px;">
+    <h1 style="margin: 0;">Simple Fitness Progress Dashboard</h1>
+  </div>
+</header>
+
+<div id="mainContent">
+<div style="text-align:center; color:white; font-size:20px; margin-top:10px;" id="quoteBox"></div>
+
+<div class="container">
+
+<div class="card">
+ <h2>Log Activity</h2>
+
+ <select id="activityName">
+  <option>Running</option>
+  <option>Walking</option>
+  <option>Cycling</option>
+  <option>Yoga</option>
+  <option>Swimming</option>
+  <option>Weightlifting</option>
+ </select>
+
+ <input id="activityMinutes" type="number" placeholder="Duration (minutes)">
+ <button onclick="addActivity()">Add Activity</button>
+
+ <h2>Workout Plan</h2>
+ <select id="planActivity">
+  <option>Running</option>
+  <option>Walking</option>
+  <option>Jogging</option>
+  <option>Cycling</option>
+  <option>Weightlifting</option>
+  <option>Yoga</option>
+  <option>Swmming</option>
+  <option>Meditation</option> 
+ </select>
+ <input id="planMinutes" type="number" placeholder="Daily Target (min)">
+ <button onclick="savePlan()">Save Plan</button>
+ <p id="planStatus"></p>
+</div>
+
+<div class="card">
+ <h2>Activities</h2>
+ <div id="activityList"></div>
+
+ <h2>Progress</h2>
+ <div class="bar">
+   <div id="progressBar" class="bar-fill"></div>
+ </div>
+
+ <h2>Insights</h2>
+ <p id="insights" style="background:#fff3cd;padding:10px;border-radius:6px;"></p>
+</div>
+</div>
+</div>
+<script>
+let users = JSON.parse(localStorage.getItem('users') || '[]');
+let currentUser = null;
+let activities = JSON.parse(localStorage.getItem('activities') || '[]');
+let plan = JSON.parse(localStorage.getItem('plan') || 'null');
+
+function addActivity() {
+ let name = activityName.value;
+ let minutes = Number(activityMinutes.value);
+ if (minutes <= 0) return;
+
+ let weight = null;
+ if (name === "Weightlifting") {
+  weight = prompt("Enter the weight (kg):");
+  if (!weight) return;
+  weight = Number(weight);
+  if (isNaN(weight) || weight <= 0) return;
+ }
+
+ activities.push({ name, minutes, weight });
+ localStorage.setItem('activities', JSON.stringify(activities));
+ activityMinutes.value = "";
+ renderActivities();
+ updateProgress();
+ showInsights();
+}
+
+function deleteActivity(i) {
+ activities.splice(i, 1);
+ localStorage.setItem('activities', JSON.stringify(activities));
+ renderActivities();
+ updateProgress();
+ showInsights();
+}
+
+function renderActivities() {
+ activityList.innerHTML = "";
+ activities.forEach((a, i) => {
+   let text = ${a.name} - ${a.minutes} min;
+   if (a.weight) text += ` - ${a.weight} kg`;
+   activityList.innerHTML += `
+     <div class="activity-item">
+       <span>${text}</span>
+       <button onclick="deleteActivity(${i})" style="background:red;color:white;padding:5px;border:none;border-radius:5px;">X</button>
+     </div>`;
+ });
+}
+
+function savePlan() {
+ plan = {
+   activity: planActivity.value,
+   minutes: Number(planMinutes.value)
+ };
+ localStorage.setItem('plan', JSON.stringify(plan));
+ planStatus.textContent = Goal: ${plan.activity} / ${plan.minutes} min;
+ updateProgress();
+}
+
+function updateProgress() {
+ let total = activities.reduce((sum,a)=>sum+a.minutes,0);
+ let goal = plan ? plan.minutes : 100;
+ let percent = Math.min(100, (total/goal) * 100);
+ progressBar.style.width = percent + "%";
+}
+
+function showInsights() {
+ if (activities.length === 0) {
+   insights.textContent = "Start logging to see insights!";
+   return;
+ }
+ let total = activities.reduce((s,a)=>s+a.minutes,0);
+ let top = activities.reduce((a,b)=>a.minutes>b.minutes?a:b);
+ insights.textContent = Total: ${total} min | Top: ${top.name};
+}
+
+// Quotes
+const quotes = [
+ "Push yourself!",
+ "Stay consistent.",
+ "Small progress is progress.",
+ "Don't quit today."
+];
+function showQuote() {
+ quoteBox.textContent = quotes[Math.floor(Math.random()*quotes.length)];
+}
+setInterval(showQuote, 3000);
+showQuote();
+
+function showRegister() {
+  document.getElementById('loginSection').classList.remove('active');
+  document.getElementById('registerSection').classList.add('active');
+  document.body.style.background = '#f0f3f7';
+}
+
+function showLogin() {
+  document.getElementById('registerSection').classList.remove('active');
+  document.getElementById('loginSection').classList.add('active');
+  document.body.style.background = '#f0f3f7';
+}
+
+function showDashboard() {
+  document.getElementById('loginSection').classList.remove('active');
+  document.getElementById('registerSection').classList.remove('active');
+  document.getElementById('dashboardSection').classList.add('active');
+  document.body.className = 'dashboard-body';
+  document.body.style.background = '';
+  document.body.style.display = 'block';
+  document.body.style.height = 'auto';
+  document.body.style.justifyContent = 'flex-start';
+  document.body.style.alignItems = 'stretch';
+  // Initialize dashboard functions
+  renderActivities();
+  if (plan) {
+    planStatus.textContent = Goal: ${plan.activity} / ${plan.minutes} min;
+  }
+  updateProgress();
+  showInsights();
+}
+
+document.getElementById('loginBtn').addEventListener('click', function() {
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+  const user = users.find(u => u.email === email && u.password === password);
+  if (user) {
+    currentUser = user;
+    showDashboard();
+  } else {
+    alert('Invalid email or password');
+  }
+});
+
+document.getElementById('registerBtn').addEventListener('click', function() {
+  const name = document.getElementById('regName').value;
+  const email = document.getElementById('regEmail').value;
+  const password = document.getElementById('regPassword').value;
+  const age = document.getElementById('regAge').value;
+  const gender = document.getElementById('regGender').value;
+  const goal = document.getElementById('regGoal').value;
+  if (users.find(u => u.email === email)) {
+    alert('Email already registered');
+    return;
+  }
+  const newUser = { name, email, password, age, gender, goal };
+  users.push(newUser);
+  localStorage.setItem('users', JSON.stringify(users));
+  currentUser = newUser;
+  showDashboard();
+});
+</script>
+</body>
+</html>
